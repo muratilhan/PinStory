@@ -33,11 +33,13 @@ export function useMap(options: UseMapOptions = {}) {
     // Harita stili gelirken ülke silüetini paralel çek (ışıltı ilk karede olsun)
     void prefetchCountryLite()
 
+    // Overview’a yakın başla — zoom 10’dan dünya fit’ine atlamak boş tile yükletiyordu
     const map = new MapLibreMap({
       container: mapContainerRef.current,
       style: MAP_STYLE_URL,
-      center: [OVERVIEW_CENTER.lng, 39],
-      zoom: 10,
+      center: [OVERVIEW_CENTER.lng, 14],
+      zoom: 1.35,
+      fadeDuration: 0,
       renderWorldCopies: false,
       maxZoom: MAP_MAX_ZOOM,
       dragRotate: false,
@@ -68,17 +70,20 @@ export function useMap(options: UseMapOptions = {}) {
           }
 
           applyMapColors(map)
-          await ensureCountryFills(map)
-          if (cancelled) return
-
           overview.syncViewport()
-        } catch (error) {
-          console.error('Harita hazırlanamadı:', error)
-        } finally {
+
+          // UI’yi ülke geojson beklemeden aç — fill arka planda gelsin
           if (!cancelled) setIsReady(true)
           requestAnimationFrame(() => {
             if (!cancelled && mapRef.current) overview.syncViewport()
           })
+
+          await ensureCountryFills(map)
+          if (cancelled) return
+          overview.syncViewport()
+        } catch (error) {
+          console.error('Harita hazırlanamadı:', error)
+          if (!cancelled) setIsReady(true)
         }
       })()
     })

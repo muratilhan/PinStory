@@ -37,7 +37,7 @@ export function HungMap({
         bgcolor: 'transparent',
         boxShadow: 'none',
         ...(isReady && {
-          animation: 'hang-in 900ms cubic-bezier(0.22, 1, 0.36, 1) both',
+          animation: 'hang-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both',
           '@media (prefers-reduced-motion: reduce)': {
             animation: 'none',
           },
