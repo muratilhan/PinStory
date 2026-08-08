@@ -11,7 +11,7 @@ export function PinPurposeIntro() {
         position: 'absolute',
         left: '50%',
         top: { xs: '24%', sm: '15%' },
-        zIndex: 5,
+        zIndex: 11,
         m: 0,
         px: { xs: 2.5, sm: 3 },
         py: { xs: 1.75, sm: 2.1 },

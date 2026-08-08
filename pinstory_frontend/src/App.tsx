@@ -285,7 +285,7 @@ function App() {
         </Box>
       )}
 
-      {isReady && paletteOpen && !placing && <PinPurposeIntro />}
+      {(!isReady || (paletteOpen && !placing)) && <PinPurposeIntro />}
 
       {isReady && placing && !pending && (
         <PinHint blocked={Boolean(cursor?.blocked)} reason={cursor?.reason} />
