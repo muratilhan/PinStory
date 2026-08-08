@@ -17,6 +17,8 @@ exports.config = {
   agent_enabled: Boolean(licenseKey),
   logging: {
     level: process.env.NEW_RELIC_LOG_LEVEL || 'info',
+    // docker compose logs api ile görünsün
+    filepath: 'stdout',
   },
   /** console / stdout loglarını New Relic Logs'a ilet */
   application_logging: {
