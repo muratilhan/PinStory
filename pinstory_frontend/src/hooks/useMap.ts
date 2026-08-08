@@ -6,7 +6,13 @@ import {
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { MAP_MAX_ZOOM, MAP_STYLE_URL, OVERVIEW_CENTER } from '../constants/map'
+import { useLocale } from '../i18n/LocaleProvider'
+import type { Locale } from '../i18n/types'
 import { applyMapColors } from '../map/applyMapColors'
+import {
+  applyPlaceLabels,
+  setCountryLabelLocale,
+} from '../map/applyPlaceLabels'
 import { ensureCountryFills, prefetchCountryLite } from '../map/countryFills'
 import { createOverviewController } from '../map/overview'
 
@@ -18,12 +24,15 @@ type UseMapOptions = {
 }
 
 export function useMap(options: UseMapOptions = {}) {
+  const { locale } = useLocale()
   const mapContainerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<MapLibreMap | null>(null)
   const optionsRef = useRef(options)
+  const localeRef = useRef<Locale>(locale)
   const [isReady, setIsReady] = useState(false)
 
   optionsRef.current = options
+  localeRef.current = locale
 
   useEffect(() => {
     if (!mapContainerRef.current || mapRef.current) return
@@ -63,18 +72,14 @@ export function useMap(options: UseMapOptions = {}) {
     map.on('load', () => {
       void (async () => {
         try {
-          for (const layer of map.getStyle().layers ?? []) {
-            if (layer.type === 'symbol') {
-              map.setLayoutProperty(layer.id, 'visibility', 'none')
-            }
-          }
-
           applyMapColors(map)
           overview.syncViewport()
 
           await ensureCountryFills(map)
           if (cancelled) return
           overview.syncViewport()
+
+          applyPlaceLabels(map, localeRef.current)
 
           await new Promise<void>((resolve) => {
             map.once('idle', () => resolve())
@@ -111,6 +116,12 @@ export function useMap(options: UseMapOptions = {}) {
       setIsReady(false)
     }
   }, [])
+
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !isReady) return
+    setCountryLabelLocale(map, locale)
+  }, [locale, isReady])
 
   return { mapContainerRef, mapRef, isReady }
 }

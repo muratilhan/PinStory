@@ -53,7 +53,7 @@ export const MOBILE_OVERVIEW = {
 } as const
 
 export const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/positron'
-export const MAP_MAX_ZOOM = 5.5
+export const MAP_MAX_ZOOM = 6.0
 
 export function isMobileViewport() {
   return window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT_PX}px)`).matches
