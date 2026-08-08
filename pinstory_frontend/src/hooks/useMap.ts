@@ -72,15 +72,19 @@ export function useMap(options: UseMapOptions = {}) {
           applyMapColors(map)
           overview.syncViewport()
 
-          // UI’yi ülke geojson beklemeden aç — fill arka planda gelsin
-          if (!cancelled) setIsReady(true)
-          requestAnimationFrame(() => {
-            if (!cancelled && mapRef.current) overview.syncViewport()
-          })
-
           await ensureCountryFills(map)
           if (cancelled) return
           overview.syncViewport()
+
+          await new Promise<void>((resolve) => {
+            map.once('idle', () => resolve())
+          })
+          if (cancelled) return
+
+          setIsReady(true)
+          requestAnimationFrame(() => {
+            if (!cancelled && mapRef.current) overview.syncViewport()
+          })
         } catch (error) {
           console.error('Harita hazırlanamadı:', error)
           if (!cancelled) setIsReady(true)
