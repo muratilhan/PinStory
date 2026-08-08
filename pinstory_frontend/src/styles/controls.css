@@ -1,0 +1,9 @@
+/* MapLibre marker hit-testing — imperative thumbtack DOM */
+.thumbtack--placed {
+  cursor: pointer;
+}
+
+.thumbtack--placed,
+.thumbtack--placed .thumbtack-scaler {
+  pointer-events: auto;
+}

@@ -1,0 +1,49 @@
+:root {
+  --wall: #000916;
+  --water: #000916;
+  --land: #000916;
+  --land-soft: #040018;
+  --city-border: #000916;
+  --country-border: #7c7b3c;
+  --country-base: #000916;
+  --continent-backlight: #79792d;
+  --pin-red: #c62828;
+  --pin-red-deep: #8e0000;
+}
+
+
+/* :root {
+  --wall: #000916;
+  --water: #000916;
+  --land: #000916;
+  --land-soft: #040018;
+  --city-border: #000916;
+  --country-border: #3756aa;
+  --country-base: #000916;
+  --continent-backlight: #25386d;
+  --pin-red: #c62828;
+  --pin-red-deep: #8e0000;
+  --pin-metal: #c5c8ce;
+} */
+
+
+@keyframes loading-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes hang-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+

@@ -1,0 +1,350 @@
+.thumbtack--ui {
+  pointer-events: none;
+}
+
+.thumbtack--ui .thumbtack-scaler {
+  left: 50%;
+  bottom: 2px;
+  margin-left: -24px;
+}
+
+.thumbtack--ui .thumbtack-glow {
+  animation: none;
+  opacity: 0.55;
+  transform: scale(0.95);
+}
+
+.thumbtack--ui.thumbtack--ghost {
+  opacity: 0.78;
+  filter: drop-shadow(0 1px 3px rgba(255, 255, 255, 0.25));
+}
+
+.thumbtack--ui.thumbtack--ghost .thumbtack-shadow {
+  opacity: 0.35;
+}
+
+.pin-cursor {
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+  transform: translate(0, 0);
+}
+
+.thumbtack--ghost {
+  opacity: 0.92;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+.thumbtack.is-occupied,
+.thumbtack--ghost.is-blocked {
+  opacity: 0.55;
+  filter: saturate(0.35) brightness(1.45);
+}
+
+.thumbtack--ghost.is-blocked {
+  filter:
+    drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2))
+    saturate(0.35)
+    brightness(1.45);
+}
+
+.thumbtack.is-occupied .thumbtack-glow,
+.thumbtack--ghost.is-blocked .thumbtack-glow {
+  border-color: color-mix(in srgb, var(--pin) 40%, white);
+  box-shadow:
+    0 0 4px 1px color-mix(in srgb, var(--pin) 35%, transparent),
+    0 0 10px 3px color-mix(in srgb, var(--pin) 18%, transparent);
+}
+
+/*
+  Referans: yukarıdan bakış — geniş plastik taban baskın,
+  metal iğne neredeyse gizli (sadece kısa uç görünür).
+  Kök 0×0 = uç noktası.
+*/
+.thumbtack {
+  position: relative;
+  width: 0;
+  height: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.thumbtack-scaler {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 48px;
+  height: 48px;
+  margin-left: -24px;
+  transform: scale(var(--pin-scale, 1));
+  transform-origin: 50% 100%;
+}
+
+.thumbtack-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 1px;
+  z-index: 0;
+  width: 28px;
+  height: 10px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.28);
+  filter: blur(2.5px);
+  transform: rotate(10deg) skewX(8deg);
+  transform-origin: 80% 50%;
+}
+
+.thumbtack-glow {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  margin-bottom: -10px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--pin) 88%, white);
+  background: transparent;
+  box-shadow:
+    0 0 4px 1px color-mix(in srgb, var(--pin) 75%, transparent),
+    0 0 12px 4px color-mix(in srgb, var(--pin) 40%, transparent),
+    0 0 22px 8px color-mix(in srgb, var(--pin) 18%, transparent);
+  animation: pin-glow 2.2s ease-in-out infinite;
+}
+
+.thumbtack-figure {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 2;
+  width: 36px;
+  height: 42px;
+  margin-left: -18px;
+  transform: rotate(10deg);
+  transform-origin: 50% 100%;
+}
+
+.thumbtack-needle {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 1;
+  width: 4px;
+  height: 11px;
+  margin-left: -2px;
+  background: linear-gradient(
+    90deg,
+    #6a6e74 0%,
+    #e8eaed 40%,
+    #9a9ea6 70%,
+    #4a4e54 100%
+  );
+  clip-path: polygon(20% 0, 80% 0, 50% 100%);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+}
+
+.thumbtack-base {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  z-index: 2;
+  width: 30px;
+  height: 16px;
+  margin-left: -15px;
+}
+
+.thumbtack-base-edge {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(
+    160deg,
+    var(--pin) 0%,
+    var(--pin-deep) 55%,
+    var(--pin-shadow) 100%
+  );
+  box-shadow:
+    0 3px 0 var(--pin-shadow),
+    0 4px 5px rgba(0, 0, 0, 0.28);
+}
+
+.thumbtack-base-face {
+  position: absolute;
+  left: 2px;
+  top: 1px;
+  right: 2px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 38% 32%,
+    color-mix(in srgb, var(--pin-light) 85%, white) 0%,
+    var(--pin-light) 28%,
+    var(--pin) 62%,
+    var(--pin-deep) 100%
+  );
+  box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.18);
+}
+
+.thumbtack-base-gloss {
+  position: absolute;
+  left: 6px;
+  top: 3px;
+  width: 10px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  filter: blur(0.6px);
+}
+
+.thumbtack-stem {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  z-index: 3;
+  width: 11px;
+  height: 9px;
+  margin-left: -5.5px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--pin-deep) 0%,
+    var(--pin) 25%,
+    var(--pin-light) 48%,
+    var(--pin) 70%,
+    var(--pin-deep) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+    1px 1px 2px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.thumbtack-stem-shine {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  left: 2px;
+  width: 2.5px;
+  border-radius: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.75),
+    rgba(255, 255, 255, 0.1)
+  );
+}
+
+.thumbtack-head {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  z-index: 4;
+  width: 22px;
+  height: 20px;
+  margin-left: -11px;
+}
+
+.thumbtack-head-edge {
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  bottom: 0;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(
+    180deg,
+    var(--pin) 0%,
+    var(--pin-deep) 60%,
+    var(--pin-shadow) 100%
+  );
+  box-shadow:
+    0 2px 0 var(--pin-shadow),
+    0 3px 4px rgba(0, 0, 0, 0.28);
+}
+
+.thumbtack-head-face {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  height: 15px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 36% 30%,
+    color-mix(in srgb, var(--pin-light) 70%, white) 0%,
+    var(--pin-light) 22%,
+    var(--pin) 55%,
+    var(--pin-deep) 100%
+  );
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.45),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.2);
+}
+
+.thumbtack-head-gloss {
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  z-index: 1;
+  width: 7px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  filter: blur(0.4px);
+}
+
+.thumbtack.is-dropping .thumbtack-figure {
+  animation: pin-drop 420ms cubic-bezier(0.2, 0.85, 0.25, 1.12) both;
+}
+
+.thumbtack.is-dropping .thumbtack-glow {
+  animation:
+    pin-glow 2.2s ease-in-out infinite,
+    pin-glow-in 480ms ease-out both;
+}
+
+@keyframes pin-drop {
+  0% {
+    transform: rotate(10deg) translateY(-22px);
+    opacity: 0.15;
+  }
+  72% {
+    transform: rotate(10deg) translateY(1px);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(10deg) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pin-glow {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes pin-glow-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumbtack.is-dropping .thumbtack-figure,
+  .thumbtack-glow {
+    animation: none;
+  }
+}

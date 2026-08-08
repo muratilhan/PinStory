@@ -1,0 +1,13 @@
+# Env (secrets — commit etme)
+.env
+.env.local
+**/.env
+!**/.env.example
+
+# Logs & OS
+*.log
+.DS_Store
+
+# Editor
+.vscode/
+.idea/

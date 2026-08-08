@@ -1,0 +1,25 @@
+.map {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--water);
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.map .maplibregl-canvas,
+.map .maplibregl-canvas-container {
+  background: var(--water) !important;
+}
+
+.map.is-placing,
+.map.is-placing .maplibregl-canvas,
+.map.is-placing .maplibregl-canvas-container {
+  cursor: none !important;
+}
+
+.map .maplibregl-ctrl-attrib,
+.map .maplibregl-ctrl-logo {
+  display: none !important;
+}

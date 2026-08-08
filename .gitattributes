@@ -1,0 +1,2 @@
+needle-backend/docker-entrypoint.sh text eol=lf
+singleniddle/nginx.conf text eol=lf
