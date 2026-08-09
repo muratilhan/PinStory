@@ -7,7 +7,6 @@ export const PIN_PALETTE: PinColor[] = [
   { id: 'green', mid: '#43a047', light: '#a5d6a7', deep: '#1b5e20', shadow: '#0d3b12' },
   { id: 'violet', mid: '#8e24aa', light: '#ce93d8', deep: '#4a148c', shadow: '#2a0a50' },
   { id: 'orange', mid: '#fb8c00', light: '#ffcc80', deep: '#e65100', shadow: '#8a3000' },
-  { id: 'teal', mid: '#00897b', light: '#80cbc4', deep: '#004d40', shadow: '#00332b' },
   { id: 'rose', mid: '#d81b60', light: '#f48fb1', deep: '#880e4f', shadow: '#4a082c' },
   { id: 'silver', mid: '#e4e4e4', light: '#ffffff', deep: '#9e9e9e', shadow: '#616161' },
 ]

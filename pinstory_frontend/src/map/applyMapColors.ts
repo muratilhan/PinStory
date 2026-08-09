@@ -276,4 +276,24 @@ export function applyMapColors(map: MapLibreMap) {
       2,
     ])
   }
+
+  if (map.getLayer('boundary_disputed')) {
+    map.setPaintProperty('boundary_disputed', 'line-color', COUNTRY_BORDER)
+    map.setPaintProperty('boundary_disputed', 'line-opacity', 0.95)
+    map.setPaintProperty('boundary_disputed', 'line-blur', 0.4)
+    map.setPaintProperty('boundary_disputed', 'line-dasharray', [1, 0])
+    map.setPaintProperty('boundary_disputed', 'line-width', [
+      'interpolate',
+      ['linear'],
+      ['zoom'],
+      2,
+      0.7,
+      5,
+      1.15,
+      12,
+      2,
+    ])
+    map.setLayoutProperty('boundary_disputed', 'line-cap', 'round')
+    map.setLayoutProperty('boundary_disputed', 'line-join', 'round')
+  }
 }
