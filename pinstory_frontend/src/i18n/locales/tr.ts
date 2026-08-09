@@ -23,7 +23,7 @@ export const tr: Messages = {
   googleLoginFailed: 'Google girişi başarısız',
   pinSaveFailed: 'İğne kaydedilemedi',
   purposeIntro:
-    'Yaşadığın, ziyaret ettiğin veya gitmek istediğin yere bir iğne ve kısa bir mesaj bırak.',
+    'Yaşadığın, ziyaret ettiğin veya gitmek istediğin yere bir iğne ve kısa bir mesaj bırak.\nArkadaşlarınla paylaş ve mesajını daha fazla kişiye ulaştır.',
   clickMap: 'Haritada bir yere tıkla',
   cannotPinWater: 'Denize iğne bırakılamaz',
   cannotPinOccupied: 'Burası dolu — biraz uzağa tıkla',

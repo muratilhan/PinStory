@@ -23,7 +23,7 @@ export const en: Messages = {
   googleLoginFailed: 'Google sign-in failed',
   pinSaveFailed: 'Could not save pin',
   purposeIntro:
-    'Leave a pin and a short message on a place you lived, visited, or hope to go.',
+    'Leave a pin and a short message on a place you lived, visited, or hope to go.\nShare with friends and let your message reach more people.',
   clickMap: 'Click somewhere on the map',
   cannotPinWater: 'Pins cannot be placed on water',
   cannotPinOccupied: 'Too close — try a bit farther',

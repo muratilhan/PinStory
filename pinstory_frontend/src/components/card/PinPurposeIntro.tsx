@@ -22,6 +22,7 @@ export function PinPurposeIntro() {
         fontFamily: 'Georgia, "Times New Roman", serif',
         fontSize: { xs: '1.05rem', sm: '1.2rem' },
         lineHeight: 1.55,
+        whiteSpace: 'pre-line',
         letterSpacing: '0.01em',
         color: 'rgba(244, 241, 234, 0.94)',
         bgcolor: 'rgba(3, 8, 18, 0.78)',

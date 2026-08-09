@@ -40,7 +40,19 @@ function styleCountryLabel(
   map.setLayoutProperty(id, 'visibility', 'visible')
   map.setLayerZoomRange(id, 0, 24)
   map.setLayoutProperty(id, 'text-field', countryNameField(locale))
+  // Stilde Bold; harita fontlarında Georgia yok — Regular daha ince
+  map.setLayoutProperty(id, 'text-font', ['Noto Sans Regular'])
+  map.setLayoutProperty(id, 'text-size', [
+    'interpolate',
+    ['linear'],
+    ['zoom'],
+    1,
+    10,
+    4,
+    14,
+  ])
   map.setPaintProperty(id, 'text-color', color)
+  map.setPaintProperty(id, 'text-opacity', 0.92)
   map.setPaintProperty(id, 'text-halo-width', 0)
   map.setPaintProperty(id, 'text-halo-blur', 0)
   map.setPaintProperty(id, 'text-halo-color', 'rgba(0,0,0,0)')
